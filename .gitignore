@@ -1,0 +1,22 @@
+# Node Modules
+node_modules/
+
+# Environment
+.env
+.env.*
+
+# Next.js
+.next/
+
+# Build
+dist/
+build/
+
+# Upload
+uploads/
+
+# Logs
+*.log
+
+# VSCode
+.vscode/settings.json
