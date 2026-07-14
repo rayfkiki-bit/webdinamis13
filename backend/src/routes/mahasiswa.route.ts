@@ -2,6 +2,7 @@ import { Router, Request, Response } from "express";
 import db from "../config/database";
 import upload from "../middlewares/upload.middleware";
 import { verifyToken } from "../middlewares/auth.middleware";
+import { allowRoles } from "../middlewares/role.middleware";
 import fs from "fs";
 import path from "path";
 
@@ -9,7 +10,10 @@ const router = Router();
 
 router.use(verifyToken);
 
-router.get("/", async (_req: Request, res: Response) => {
+router.get(
+  "/",
+  allowRoles("admin", "operator", "viewer"),
+  async (_req: Request, res: Response) => {
   try {
     const [rows] = await db.query(`
       SELECT
@@ -39,7 +43,10 @@ router.get("/", async (_req: Request, res: Response) => {
 });
 
 
-router.get("/:id", async (req: Request, res: Response) => {
+router.get(
+  "/:id",
+  allowRoles("admin", "operator", "viewer"),
+  async (req: Request, res: Response) => {
   const id = req.params.id;
 
   if (!id || Array.isArray(id)) {
@@ -88,6 +95,7 @@ router.get("/:id", async (req: Request, res: Response) => {
 
 router.post(
   "/",
+  allowRoles("admin", "operator"),
   upload.single("foto"),
   async (req: Request, res: Response) => {
     const { nim, nama, prodi_id, angkatan } = req.body;
@@ -125,6 +133,7 @@ router.post(
 
 router.put(
   "/:id",
+  allowRoles("admin", "operator"),
   upload.single("foto"),
   async (req: Request, res: Response) => {
 
@@ -213,7 +222,10 @@ router.put(
 );
 
 
-router.delete("/:id", async (req: Request, res: Response) => {
+router.delete(
+  "/:id", 
+  allowRoles("admin"),
+  async (req: Request, res: Response) => {
 
   const id = req.params.id;
 
